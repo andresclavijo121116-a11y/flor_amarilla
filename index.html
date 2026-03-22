@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Quiero - Girasol</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a1a;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            background-color: black;
+            border: 2px solid #333;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Configurar tamaño del canvas
+        canvas.width = 800;
+        canvas.height = 800;
+        
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        
+        // Función para dibujar círculos (simula turtle.circle)
+        function drawCircle(x, y, radius, angle, extent) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, angle, angle + extent, false);
+            ctx.stroke();
+        }
+        
+        // Dibujar el girasol
+        ctx.strokeStyle = 'yellow';
+        ctx.lineWidth = 2;
+        ctx.translate(centerX, centerY - 40);
+        
+        const phi = 137.508 * (Math.PI / 180.0);
+        
+        // Dibujar pétalos
+        for (let i = 0; i < 16; i++) {
+            for (let j = 0; j < 18; j++) {
+                ctx.strokeStyle = 'yellow';
+                ctx.beginPath();
+                
+                const radius = 150 - j * 6;
+                const startAngle = -Math.PI / 2;
+                const endAngle = startAngle + Math.PI / 2;
+                
+                ctx.arc(0, 0, radius, startAngle, endAngle);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.arc(0, 0, radius, endAngle, endAngle + Math.PI / 2);
+                ctx.stroke();
+            }
+            ctx.rotate(phi);
+        }
+        
+        // Dibujar centro del girasol (semillas)
+        for (let i = 0; i < 200; i++) {
+            const r = 4 * Math.sqrt(i);
+            const theta = i * phi;
+            const x = r * Math.cos(theta);
+            const y = r * Math.sin(theta);
+            
+            ctx.fillStyle = 'brown';
+            ctx.beginPath();
+            ctx.arc(x, y, 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        // Escribir "Te Quiero"
+        ctx.font = 'bold 24px Arial';
+        ctx.fillStyle = 'white';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Te Quiero', 0, 260);
+        
+        // Cerrar al hacer clic
+        canvas.addEventListener('click', () => {
+            alert('¡Haz clic de nuevo para cerrar!');
+            window.close();
+        });
+    </script>
+</body>
+</html>
